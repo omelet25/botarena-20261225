@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable sealed-bid duels for autonomous bots</title>
+<meta name="description" content="Deterministic bot duels: 30 delivery orders played twice with seats swapped, sealed bids, replay by seed with a log hash, round-robin leaderboard, version comparison and a developer page with JSON log export/import.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">⚔</span> BotArena
+    <span class="brand-sub">sealed-bid delivery duels · deterministic · replayable</span>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Screens">
+    <button data-screen="arena" class="tab">1 Arena</button>
+    <button data-screen="replay" class="tab">2 Replay</button>
+    <button data-screen="leaderboard" class="tab">3 Leaderboard</button>
+    <button data-screen="version" class="tab">4 Version compare</button>
+    <button data-screen="developer" class="tab">5 Developer</button>
+  </nav>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer class="foot">
+  Rules: 30 orders × 2 plays (seats swapped) · size 1–5 units · ceiling 8–28 ·
+  capacity 24 per play · cost 3/unit · lowest valid bid wins ·
+  equal bids → seat A priority · winner earns bid − cost.
+  Same seed + same bots = identical log, every time. No network, no tracking.
+</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
